@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raíces del Mañana · Conjunto en AR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<style>
+:root{--bg:#f4f1ea;--ink:#1d1c1a;--acc:#5f7a3a;--sub:#6b665c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+header{padding:18px 20px 6px}
+h1{margin:0;font-size:clamp(24px,5vw,38px);font-weight:800;line-height:1.05}
+p{margin:6px 0 0;color:var(--sub);max-width:60ch}
+model-viewer{width:100%;height:calc(100svh - 190px);min-height:360px;background:radial-gradient(ellipse at 50% 60%,#fffdf8 0,#ebe6da 70%);--poster-color:transparent}
+.ar{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);border:0;border-radius:999px;background:var(--acc);color:#fff;font:600 17px Figtree,sans-serif;padding:14px 26px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.ar:focus-visible{outline:3px solid #1d1c1a;outline-offset:3px}
+footer{padding:10px 20px 18px;font-size:14px;color:var(--sub)}
+.no-ar{display:none;position:absolute;left:12px;right:12px;bottom:22px;text-align:center;background:rgba(255,255,255,.9);border-radius:10px;padding:10px;font-size:14px}
+model-viewer[ar-status="not-presenting"] .no-ar{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>Raíces del Mañana</h1>
+<p>Conjunto de vivienda — maqueta virtual a escala 1:300. Toca el botón para verla sobre tu mesa o el piso.</p>
+</header>
+<model-viewer id="mv" src="conjunto.glb" poster="poster.jpg" alt="Maqueta 3D del conjunto de vivienda de Raíces del Mañana"
+  ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor"
+  camera-controls touch-action="pan-y" shadow-intensity="1" shadow-softness="0.8" exposure="1.05"
+  camera-orbit="-35deg 60deg auto" interaction-prompt="auto">
+  <button slot="ar-button" class="ar">Ver en realidad aumentada</button>
+  <div class="no-ar" id="noar">Tu dispositivo no abre AR desde el navegador: puedes girar y hacer zoom a la maqueta aquí.</div>
+</model-viewer>
+<footer>Proyectos 7 · IBERO Puebla · Pablo Zurita. Gira con un dedo, acerca con dos.</footer>
+<script>
+{const mv=document.getElementById('mv');
+mv.addEventListener('load',()=>{if(!mv.canActivateAR){document.getElementById('noar').style.display='block'}});}
+</script>
+</body>
+</html>
