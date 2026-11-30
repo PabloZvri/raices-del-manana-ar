@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raíces del Mañana · Conjunto en AR</title>
+<title>Raíces del Mañana · Modelo en AR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
@@ -25,12 +25,12 @@ model-viewer[ar-status="not-presenting"] .no-ar{display:none}
 <body>
 <header>
 <h1>Raíces del Mañana</h1>
-<p>Conjunto de vivienda — maqueta virtual a escala 1:300. Toca el botón para verla sobre tu mesa o el piso.</p>
+<p>Masterplan completo — terreno, conjunto de vivienda, biodomos y contexto. Maqueta virtual a escala 1:1000: toca el botón para verla sobre tu mesa o el piso, y pellizca para agrandarla.</p>
 </header>
-<model-viewer id="mv" src="conjunto.glb" poster="poster.jpg" alt="Maqueta 3D del conjunto de vivienda de Raíces del Mañana"
+<model-viewer id="mv" src="modelo.glb" poster="poster.jpg" alt="Maqueta 3D del masterplan completo de Raíces del Mañana"
   ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor"
   camera-controls touch-action="pan-y" shadow-intensity="1" shadow-softness="0.8" exposure="1.05"
-  camera-orbit="-35deg 60deg auto" interaction-prompt="auto">
+  camera-orbit="-30deg 55deg auto" interaction-prompt="auto">
   <button slot="ar-button" class="ar">Ver en realidad aumentada</button>
   <div class="no-ar" id="noar">Tu dispositivo no abre AR desde el navegador: puedes girar y hacer zoom a la maqueta aquí.</div>
 </model-viewer>
