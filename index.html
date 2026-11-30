@@ -3,41 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raíces del Mañana · Conjunto en AR</title>
+<title>Raíces del Mañana · Proyectos 7</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 <style>
-:root{--bg:#f4f1ea;--ink:#1d1c1a;--acc:#5f7a3a;--sub:#6b665c}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
-header{padding:18px 20px 6px}
-h1{margin:0;font-size:clamp(24px,5vw,38px);font-weight:800;line-height:1.05}
-p{margin:6px 0 0;color:var(--sub);max-width:60ch}
-model-viewer{width:100%;height:calc(100svh - 190px);min-height:360px;background:radial-gradient(ellipse at 50% 60%,#fffdf8 0,#ebe6da 70%);--poster-color:transparent}
-.ar{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);border:0;border-radius:999px;background:var(--acc);color:#fff;font:600 17px Figtree,sans-serif;padding:14px 26px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-.ar:focus-visible{outline:3px solid #1d1c1a;outline-offset:3px}
-footer{padding:10px 20px 18px;font-size:14px;color:var(--sub)}
-.no-ar{display:none;position:absolute;left:12px;right:12px;bottom:22px;text-align:center;background:rgba(255,255,255,.9);border-radius:10px;padding:10px;font-size:14px}
-model-viewer[ar-status="not-presenting"] .no-ar{display:none}
+/* VOICE: sobrio, de entrega de arquitectura. IDEA: carpeta de laminas + maqueta.
+   PICTURE: la maqueta 3D y las laminas ploteadas. COLOUR: papel calido, tinta, verde huerto.
+   TYPE: Figtree. LAYOUT: barra de tres pestanas fija; una vista a la vez. */
+:root{--bg:#f4f1ea;--paper:#fffdf8;--ink:#1d1c1a;--sub:#6b665c;--acc:#5f7a3a;--line:#ddd6c8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+header{padding:18px 20px 8px}
+h1{margin:0;font-size:clamp(26px,5vw,40px);font-weight:800;line-height:1.05}
+.lead{margin:6px 0 0;color:var(--sub);max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 16px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;background:#e9e4d8;border-radius:999px;padding:4px;max-width:520px}
+.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--ink);font-weight:600;padding:10px 8px;border-radius:999px;min-height:44px;display:flex;align-items:center;justify-content:center}
+.tabs a[aria-current=page]{background:var(--ink);color:#fff}
+.tabs a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section{display:none;padding:14px 16px 28px}
+section.on{display:block}
+model-viewer{width:100%;height:calc(100svh - 230px);min-height:360px;border-radius:14px;background:radial-gradient(ellipse at 50% 60%,#fffdf8 0,#ebe6da 70%)}
+.ar{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);border:0;border-radius:999px;background:var(--acc);color:#fff;font:600 17px Figtree,sans-serif;padding:14px 26px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.hint{color:var(--sub);font-size:14px;margin:10px 2px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{all:unset;cursor:pointer;display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card img{display:block;width:100%;aspect-ratio:17/11;object-fit:cover;background:#fff}
+.card div{padding:10px 12px 12px}
+.card b{display:block;font-size:16px}
+.card span{color:var(--sub);font-size:14px}
+.pdf{display:inline-flex;align-items:center;gap:8px;margin:16px 2px 0;color:var(--ink);font-weight:600;text-decoration:none;border:1px solid var(--ink);border-radius:999px;padding:10px 18px;min-height:44px}
+#lb{position:fixed;inset:0;z-index:20;background:#141311;display:none;flex-direction:column}
+#lb.on{display:flex}
+#lb .bar{display:flex;align-items:center;gap:8px;padding:10px 12px;color:#fff}
+#lb .bar b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lb button,#lb a.b{all:unset;cursor:pointer;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 12px;font-weight:600}
+#lb button:focus-visible{outline:3px solid #9fbf6a}
+#sc{flex:1;overflow:auto;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
+#sc img{display:block;background:#fff;margin:auto}
+footer{padding:6px 18px 22px;font-size:14px;color:var(--sub)}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
 </style>
 </head>
 <body>
 <header>
 <h1>Raíces del Mañana</h1>
-<p>Conjunto de vivienda — maqueta virtual a escala 1:300. Toca el botón para verla sobre tu mesa o el piso.</p>
+<p class="lead">Proyectos 7 · conjunto de vivienda. Maqueta en realidad aumentada, planos y cortes de la entrega.</p>
 </header>
+<nav aria-label="Secciones">
+<div class="tabs">
+<a href="#modelo" data-v="modelo">Modelo AR</a>
+<a href="#planos" data-v="planos">Planos</a>
+<a href="#cortes" data-v="cortes">Cortes</a>
+</div>
+</nav>
+
+<section id="v-modelo">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 <model-viewer id="mv" src="conjunto.glb" poster="poster.jpg" alt="Maqueta 3D del conjunto de vivienda de Raíces del Mañana"
   ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor"
   camera-controls touch-action="pan-y" shadow-intensity="1" shadow-softness="0.8" exposure="1.05"
-  camera-orbit="-35deg 60deg auto" interaction-prompt="auto">
+  camera-orbit="-35deg 60deg auto">
   <button slot="ar-button" class="ar">Ver en realidad aumentada</button>
-  <div class="no-ar" id="noar">Tu dispositivo no abre AR desde el navegador: puedes girar y hacer zoom a la maqueta aquí.</div>
 </model-viewer>
-<footer>Proyectos 7 · IBERO Puebla · Pablo Zurita. Gira con un dedo, acerca con dos.</footer>
+<p class="hint">Maqueta a escala 1:300. Gira con un dedo y acerca con dos; el botón verde la coloca sobre tu mesa o el piso.</p>
+</section>
+
+<section id="v-planos">
+<div class="grid" id="g-planos"></div>
+<a class="pdf" href="laminas.pdf">Descargar PDF de las láminas (A-01 a A-09)</a>
+</section>
+
+<section id="v-cortes">
+<div class="grid" id="g-cortes"></div>
+<a class="pdf" href="laminas.pdf">Descargar PDF de las láminas (A-01 a A-09)</a>
+</section>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Lámina">
+<div class="bar"><b id="lbt"></b>
+<button id="zo" aria-label="Alejar">−</button><button id="zi" aria-label="Acercar">+</button>
+<a class="b" id="lbo" href="#" target="_blank" rel="noopener">Abrir</a>
+<button id="lbc" aria-label="Cerrar">✕</button></div>
+<div id="sc"><img id="lbi" alt=""></div>
+</div>
+
+<footer>IBERO Puebla · Otoño 2026 · Pablo Zurita</footer>
+
 <script>
-{const mv=document.getElementById('mv');
-mv.addEventListener('load',()=>{if(!mv.canActivateAR){document.getElementById('noar').style.display='block'}});}
+{
+const L=[
+ ["A-01","Masterplan general","Planta · esc. 1:1500","planos"],
+ ["A-02","Conjunto de vivienda 1","Planta · esc. 1:400","planos"],
+ ["A-03","Conjunto de vivienda 2","Planta · esc. 1:400","planos"],
+ ["A-04","Tipologías de vivienda 1 y 2","Plantas · esc. 1:100","planos"],
+ ["A-05","Tipología de vivienda 3","Plantas · esc. 1:75","planos"],
+ ["A-06","Corte A-A' · Detalle 1","Viviendas T1, conjunto 1 · esc. 1:1500 y 1:200","cortes"],
+ ["A-07","Corte A-A' · Detalle 2","Viviendas T1, conjunto 2 · esc. 1:1500 y 1:400","cortes"],
+ ["A-08","Corte A-A' · Detalle 3","Vivienda T3, conjunto 2 · esc. 1:1500 y 1:200","cortes"],
+ ["A-09","Corte B-B' · Detalle 4","Viviendas T3, conjunto 2 · esc. 1:200 y 1:75","cortes"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+for(const k of ["planos","cortes"]){
+  document.getElementById("g-"+k).innerHTML=L.filter(r=>r[3]===k).map(r=>
+   `<button class="card" data-i="${esc(r[0])}"><img loading="lazy" src="laminas/${esc(r[0])}_t.jpg" alt="Lámina ${esc(r[0])}"><div><b>${esc(r[0])} · ${esc(r[1])}</b><span>${esc(r[2])}</span></div></button>`).join("");
+}
+const views=["modelo","planos","cortes"];
+function show(){
+  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"modelo";
+  for(const x of views){
+    document.getElementById("v-"+x).classList.toggle("on",x===v);
+    const a=document.querySelector(`.tabs a[data-v=${x}]`);
+    if(x===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+  }
+}
+addEventListener("hashchange",show);show();
+const lb=document.getElementById("lb"),img=document.getElementById("lbi"),sc=document.getElementById("sc");
+let z=1,last=null;
+function fit(){img.style.width=(sc.clientWidth*z)+"px";const h=sc.clientWidth*z*11/17;img.style.marginTop=Math.max(0,(sc.clientHeight-h)/2)+"px"}
+function open(code){
+  const r=L.find(x=>x[0]===code);if(!r)return;
+  last=document.activeElement;z=1;
+  document.getElementById("lbt").textContent=r[0]+" · "+r[1];
+  img.alt="Lámina "+r[0]+" · "+r[1];
+  img.src="laminas/"+r[0]+".jpg";
+  document.getElementById("lbo").href="laminas/"+r[0]+".jpg";
+  lb.classList.add("on");fit();sc.scrollTo(0,0);
+  document.getElementById("lbc").focus();
+}
+function close(){lb.classList.remove("on");img.removeAttribute("src");if(last)last.focus()}
+document.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)open(c.dataset.i)});
+document.getElementById("lbc").addEventListener("click",close);
+document.getElementById("zi").addEventListener("click",()=>{const cx=(sc.scrollLeft+sc.clientWidth/2)/img.clientWidth,cy=(sc.scrollTop+sc.clientHeight/2)/img.clientHeight;z=Math.min(z*1.6,8);fit();sc.scrollTo(cx*img.clientWidth-sc.clientWidth/2,cy*img.clientHeight-sc.clientHeight/2)});
+document.getElementById("zo").addEventListener("click",()=>{z=Math.max(z/1.6,1);fit()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&lb.classList.contains("on"))close()});
+addEventListener("resize",()=>{if(lb.classList.contains("on"))fit()});
+}
 </script>
 </body>
 </html>
